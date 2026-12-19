@@ -99,12 +99,12 @@ function render(){
  show(i??-1);
  $('digits').classList.toggle('win',i!=null);
  $('label').textContent=i==null?'NÚMERO DA SORTE':'NÚMERO SORTEADO';
- $('person').textContent=i==null?'':people[i][0]||people[i][1];
- $('city').textContent=i==null||!people[i][0]?'':people[i][1];
+ $('person').textContent=i==null?'':people[i][0]||'Nome bloqueado';
+ $('city').textContent=i==null?'':people[i][1];
  $('result').setAttribute('aria-label',i==null?'':number(i)+' '+people[i].join(' '));
  $('count').textContent=wins.length;
- draw.disabled=done;
- draw.querySelector('span').textContent=done?'ENCERRADO':'SORTEAR';
+ draw.disabled=done&&!!people[0][0];
+ draw.querySelector('span').textContent=!people[0][0]?'EXIBIR NOMES':done?'ENCERRADO':'SORTEAR';
  $('zero').disabled=!wins.length;
  $('names').disabled=$('history').disabled=false
 }
@@ -125,10 +125,6 @@ async function unlock(code){
  $('names').textContent='Ocultar nomes';
  if(!busy)render();
 }
-try{
- const saved=sessionStorage.getItem(sessionKey);
- if(saved)unlock(saved).catch(()=>sessionStorage.removeItem(sessionKey));
-}catch{}
 $('names').onclick=()=>{
  if(people[0][0]){
   people.forEach(row=>row[0]='');
@@ -137,7 +133,7 @@ $('names').onclick=()=>{
   render();return;
  }
  $('title').textContent='Exibir nomes';
- $('content').innerHTML='<form id="unlock"><p>Insira a chave da organização. Os nomes ficam visíveis nesta aba até você ocultá-los ou fechar a aba.</p><input id="code" type="password" aria-label="Chave" placeholder="Chave da organização" autocomplete="off" required><div id="error" role="alert"></div><button>Desbloquear</button></form>';
+ $('content').innerHTML='<form id="unlock"><p>Cole a chave da organização para ver os nomes e liberar o sorteio nesta aba. Os resultados anteriores serão mantidos.</p><input id="code" type="password" aria-label="Chave" placeholder="Chave da organização" autocomplete="off" required><div id="error" role="alert"></div><button>Desbloquear</button></form>';
  $('unlock').onsubmit=async event=>{
   event.preventDefault();
   try{await unlock($('code').value.trim());modal.close()}
@@ -148,6 +144,7 @@ $('names').onclick=()=>{
 modal.onclose=()=>{if($('code'))$('code').value=''};
 draw.onclick=()=>{
  if(busy)return;
+ if(!people[0][0])return $('names').click();
  read();
  const groups=pools();
  if(!groups.length)return render();
@@ -197,4 +194,12 @@ window.addEventListener('storage',e=>{if(!busy&&e.key===key){modal.close();read(
 if(!document.fullscreenEnabled)$('full').style.display='none';
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 document.onfullscreenchange=()=>$('full').querySelector('span').textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia';
+async function prepare(){
+ try{
+  const saved=sessionStorage.getItem(sessionKey);
+  if(saved){await unlock(saved);return}
+ }catch{}
+ if(!modal.open)$('names').click();
+}
+prepare();
 </script></html>
