@@ -44,13 +44,10 @@ li strong{color:#ff7733;font-size:21px}li small{display:block;margin-top:4px;col
 ol{padding:0;max-height:55svh;overflow:auto}
 #notice{background:#522508;text-align:center;padding:6px}
 @media(max-width:840px){footer{flex-direction:column;gap:12px;padding:15px 2vw}.stats,.tools{gap:4vw}.stat{flex-direction:column;font-size:12px;gap:2px;min-width:24vw}.stat+.stat{padding-left:4vw}.stat svg{display:none}.logo{font-size:19px}#full{font-size:0;gap:0}main{padding-bottom:3svh}#label{margin-top:4svh}#result{min-height:11svh}}
-#code{background:#080912;color:white;border:1px solid #677080;border-radius:8px;padding:12px;width:100%;font-size:16px}
-#unlock button{background:#bc3908;margin:14px auto 0}
-#error{color:#ff9977;margin-top:12px}
 </style>
 <div id="notice" hidden>Histórico disponível só nesta aba. Mantenha a página aberta.</div>
 <header><div class="logo">BOLA DE NEVE<small>CHURCH</small></div>
-<div class="tools"><button id="names">Exibir nomes</button><button id="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Tela cheia</span></button></div></header>
+<button id="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Tela cheia</span></button></header>
 <main>
 <div class="kicker">CULTO REGIONAL DO</div><h1>AVALANCHE</h1>
 <div id="label">NÚMERO DA SORTE</div>
@@ -66,10 +63,8 @@ ol{padding:0;max-height:55svh;overflow:auto}
 <button id="zero"><svg viewBox="0 0 24 24"><path d="M3 4V10H9M3 10A9 9 0 1 1 4 17"/></svg>Zerar</button></div></footer>
 <dialog id="modal"><h2><span id="title"></span><button id="close" aria-label="Fechar">×</button></h2><div id="content"></div></dialog>
 <script>
-const people=["Peruíbe", "Registro", "Registro", "Juquiá", "Registro", "Registro", "Juquiá", "Juquiá", "Registro", "Registro", "Registro", "Registro", "Iguape", "Registro", "Registro", "Registro", "Registro", "Pinhais", "Pinhais", "Registro", "Iguape", "Iguape", "Iguape", "Iguape", "Iguape", "Juquiá", "Juquiá", "Iguape", "Iguape", "Registro", "Registro", "Registro", "Registro", "Registro", "Peruíbe", "Registro", "Registro", "Registro", "Registro", "Juquiá", "Juquiá", "Juquiá", "Juquiá", "Registro", "Registro", "Registro", "Registro", "Juquiá", "Juquiá", "Juquiá", "Registro", "Juquiá", "Juquiá", "Registro", "Juquiá", "Cajati", "Registro", "Juquiá", "Juquiá", "Registro", "Juquiá", "Juquiá", "Juquiá", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Jacupiranga", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Cajati", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Juquiá", "Juquiá", "Juquiá", "Juquiá", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Juquiá", "Juquiá", "Juquiá", "Juquiá", "Juquiá", "Juquiá", "Cajati", "Cajati", "Cajati", "Jacupiranga", "Jacupiranga", "Jacupiranga", "Cajati", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro", "Registro"].map(city=>['',city]);
-const key='avalanche:46-67-237-45-39-145-123-180-90-148-155-93-191-83-250-255-72-248-58-104-243-22-226-59-251-213-40-186-233-184-6-29';
-const encrypted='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';
-const $=id=>document.getElementById(id),modal=$('modal'),draw=$('draw');
+const people=[["Felipe S. S.", "Peruíbe"], ["Yasmin L. R. S. M.", "Registro"], ["Cainã C. O.", "Registro"], ["Romario S. P.", "Juquiá"], ["Jéssica A. S. P.", "Registro"], ["Fabio S. M.", "Registro"], ["Bryan M. M. S. J.", "Juquiá"], ["Ludmilla M. E.", "Juquiá"], ["Igor V. S. T.", "Registro"], ["Antonio A.", "Registro"], ["Francine L. A. O.", "Registro"], ["Giovana S. P.", "Registro"], ["Matheus H. L. R.", "Iguape"], ["João V. D. F.", "Registro"], ["Miller R. F.", "Registro"], ["Rayane C.", "Registro"], ["Luana D. M. S.", "Registro"], ["Emanuelly B.", "Pinhais"], ["Sheron B.", "Pinhais"], ["Ruth L. B.", "Registro"], ["Gabriel M. F. B.", "Iguape"], ["Davi L. S. M.", "Iguape"], ["Henrique R. C.", "Iguape"], ["Vitória C. F. E. S.", "Iguape"], ["Carlos A.", "Iguape"], ["Lorena P. S.", "Juquiá"], ["Livia P. S.", "Juquiá"], ["Karen S. M.", "Iguape"], ["Patrick M.", "Iguape"], ["Henzo M. S. A.", "Registro"], ["Celia M. A. P.", "Registro"], ["Bruno R. P. L.", "Registro"], ["Clari O.", "Registro"], ["Emanuel S. S.", "Registro"], ["Geovane P. G.", "Peruíbe"], ["Diego A. P.", "Registro"], ["Ana C. P. M. O.", "Registro"], ["Carlos E. M. O.", "Registro"], ["Regiane R. M.", "Registro"], ["Tawan F.", "Juquiá"], ["Gabriel P. S.", "Juquiá"], ["Higor S. D.", "Juquiá"], ["Danilo R.", "Juquiá"], ["Marina R. M.", "Registro"], ["Laís R. M.", "Registro"], ["Ana R. A. L.", "Registro"], ["Isaque L.", "Registro"], ["Richard A. G.", "Juquiá"], ["Francine M. L.", "Juquiá"], ["Nilton L. M. S. F.", "Juquiá"], ["Carlos E. A. A. M.", "Registro"], ["Marcella C. A. C.", "Juquiá"], ["Elaine C. A.", "Juquiá"], ["Leandro V. O.", "Registro"], ["Sophia E. N. S.", "Juquiá"], ["Yasmin F.", "Cajati"], ["Jeniffer J. D.", "Registro"], ["Lucas R.", "Juquiá"], ["Jackeline R.", "Juquiá"], ["Barbara D. O.", "Registro"], ["João V. R. S. S.", "Juquiá"], ["Juliana R. S.", "Juquiá"], ["Renato R. R. J.", "Juquiá"], ["Márcia E. R. A.", "Registro"], ["Ana L. S. A.", "Registro"], ["Suellen C. S. P.", "Registro"], ["Matheus M.", "Registro"], ["Eduardo R. R.", "Registro"], ["Miguel F.", "Registro"], ["Gabriella P. V. S.", "Registro"], ["Deniana R.", "Registro"], ["Gilmar A. L.", "Jacupiranga"], ["Antonio V. A. J.", "Registro"], ["Mellize R. S.", "Registro"], ["Avner F. F. S.", "Registro"], ["Willian S.", "Registro"], ["Bruna F. R. F. F.", "Registro"], ["Letícia R.", "Registro"], ["Jurema R.", "Registro"], ["Isabel O. S.", "Registro"], ["Enzo O. S.", "Registro"], ["Nathalia R. C.", "Registro"], ["Gabriel M. M. A.", "Cajati"], ["Vinícius R.", "Registro"], ["Samuel M. S. J.", "Registro"], ["Eduarda R. C.", "Registro"], ["Jhulyane N. R. J.", "Registro"], ["Mauriti C. S.", "Registro"], ["Franciane K. S.", "Registro"], ["Solange A.", "Juquiá"], ["Sophia L. M. L.", "Juquiá"], ["Vinicius B. M.", "Juquiá"], ["Thaina C. S.", "Juquiá"], ["Renato K. I. P.", "Registro"], ["Ayra K. I. P.", "Registro"], ["João P. V. C.", "Registro"], ["Rebeka K. I. P.", "Registro"], ["Mirely C. S. A.", "Registro"], ["Marcos A.", "Registro"], ["Vitoria A. N.", "Juquiá"], ["Elaine C. P. F. F.", "Juquiá"], ["Leo A. P. F.", "Juquiá"], ["Brendha V. P. F.", "Juquiá"], ["Romerito F.", "Juquiá"], ["Renan B. S.", "Juquiá"], ["Sophia F. M. C.", "Cajati"], ["Maria E. M. A.", "Cajati"], ["Pedro H. M. G.", "Cajati"], ["Gean C.", "Jacupiranga"], ["Wellington G. R.", "Jacupiranga"], ["Davi N. V. S.", "Jacupiranga"], ["Maria J. M. A.", "Cajati"], ["Eder L.", "Registro"], ["Maria C. F.", "Registro"], ["Daniel D.", "Registro"], ["Matheus X. A.", "Registro"], ["João C.", "Registro"], ["Guilherme R. O.", "Registro"], ["Jefferson E. C.", "Registro"], ["Yann P. S. V.", "Registro"], ["Grazielly K. N. F.", "Registro"], ["Talia S. V.", "Registro"], ["Anna B. S.", "Registro"], ["Giovana S. V.", "Registro"], ["Miguel S. M.", "Registro"], ["Melyssa A.", "Registro"], ["Manuela T. V.", "Registro"], ["Lívia A. F. F.", "Registro"], ["Giovana M.", "Registro"], ["Giovana G. C. L.", "Registro"], ["Luiza X.", "Registro"], ["Thaissa V. S.", "Registro"], ["Ana J. A. L. V.", "Registro"], ["Kaique S.", "Registro"], ["Henry A. F. M.", "Registro"]];
+const $=id=>document.getElementById(id),key='avalanche:46-67-237-45-39-145-123-180-90-148-155-93-191-83-250-255-72-248-58-104-243-22-226-59-251-213-40-186-233-184-6-29',modal=$('modal'),draw=$('draw');
 let wins=[],busy=false;
 function read(){
  try{wins=JSON.parse(localStorage.getItem(key)||'[]')}catch{$('notice').hidden=false}
@@ -99,56 +94,24 @@ function render(){
  show(i??-1);
  $('digits').classList.toggle('win',i!=null);
  $('label').textContent=i==null?'NÚMERO DA SORTE':'NÚMERO SORTEADO';
- $('person').textContent=i==null?'':people[i][0]||'Nome bloqueado';
+ $('person').textContent=i==null?'':people[i][0];
  $('city').textContent=i==null?'':people[i][1];
  $('result').setAttribute('aria-label',i==null?'':number(i)+' '+people[i].join(' '));
  $('count').textContent=wins.length;
- draw.disabled=done&&!!people[0][0];
- draw.querySelector('span').textContent=!people[0][0]?'EXIBIR NOMES':done?'ENCERRADO':'SORTEAR';
+ draw.disabled=done;
+ draw.querySelector('span').textContent=done?'ENCERRADO':'SORTEAR';
  $('zero').disabled=!wins.length;
- $('names').disabled=$('history').disabled=false
+ $('history').disabled=false
 }
 $('total').textContent=people.length;
 $('cities').textContent=pools().length;
 read();save();render();
-const sessionKey=key+'-names';
-async function unlock(code){
- if(!crypto.subtle)throw Error('Use HTTPS para desbloquear os nomes.');
- if(!/^[a-f0-9]{32}$/i.test(code))throw Error('Chave inválida.');
- const bytes=Uint8Array.from(atob(encrypted),c=>c.charCodeAt(0));
- const raw=Uint8Array.from(code.match(/../g),hex=>parseInt(hex,16));
- const aes=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
- const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},aes,bytes.slice(12));
- const names=JSON.parse(new TextDecoder().decode(plain));
- people.forEach((row,i)=>row[0]=names[i]);
- try{sessionStorage.setItem(sessionKey,code)}catch{}
- $('names').textContent='Ocultar nomes';
- if(!busy)render();
-}
-$('names').onclick=()=>{
- if(people[0][0]){
-  people.forEach(row=>row[0]='');
-  try{sessionStorage.removeItem(sessionKey)}catch{}
-  $('names').textContent='Exibir nomes';
-  render();return;
- }
- $('title').textContent='Exibir nomes';
- $('content').innerHTML='<form id="unlock"><p>Cole a chave da organização para ver os nomes e liberar o sorteio nesta aba. Os resultados anteriores serão mantidos.</p><input id="code" type="password" aria-label="Chave" placeholder="Chave da organização" autocomplete="off" required><div id="error" role="alert"></div><button>Desbloquear</button></form>';
- $('unlock').onsubmit=async event=>{
-  event.preventDefault();
-  try{await unlock($('code').value.trim());modal.close()}
-  catch{$('error').textContent=crypto.subtle?'Confira a chave e tente novamente.':'Abra o painel por HTTPS.'}
- };
- modal.showModal();$('code').focus();
-};
-modal.onclose=()=>{if($('code'))$('code').value=''};
 draw.onclick=()=>{
  if(busy)return;
- if(!people[0][0])return $('names').click();
  read();
  const groups=pools();
  if(!groups.length)return render();
- busy=draw.disabled=$('zero').disabled=$('names').disabled=$('history').disabled=true;
+ busy=draw.disabled=$('zero').disabled=$('history').disabled=true;
  $('label').textContent='SORTEANDO…';
  $('digits').classList.remove('win');
  $('person').textContent=$('city').textContent='';
@@ -194,12 +157,4 @@ window.addEventListener('storage',e=>{if(!busy&&e.key===key){modal.close();read(
 if(!document.fullscreenEnabled)$('full').style.display='none';
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 document.onfullscreenchange=()=>$('full').querySelector('span').textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia';
-async function prepare(){
- try{
-  const saved=sessionStorage.getItem(sessionKey);
-  if(saved){await unlock(saved);return}
- }catch{}
- if(!modal.open)$('names').click();
-}
-prepare();
 </script></html>
