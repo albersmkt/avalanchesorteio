@@ -1,0 +1,219 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorteio • Avalanche</title>
+<style>
+/* Anton — assets/OFL.txt */
+@font-face{font-family:Anton;src:url(assets/anton.ttf)}
+*{box-sizing:border-box}
+body{margin:0;color:white;background:#05070b url(assets/bg.jpg) center/100% 100% fixed;font:16px Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column;--orange:#ff571c}
+header,footer,button,.stats,.tools,.stat,h2{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:0 4vw}
+header{height:10svh;min-height:65px}
+.logo{font:bold 23px/1 Arial;letter-spacing:-1.9px;text-align:center;-webkit-text-stroke:1px}
+.logo small{display:block;font:10px Arial;letter-spacing:6px;padding:4px 0 0 6px;-webkit-text-stroke:0}
+button{cursor:pointer;color:inherit;font:600 14px Arial;background:none;border:none;justify-content:center;gap:10px;padding:12px;border-radius:10px;transition:.2s}
+button:hover{background:#ffffff19}button:disabled{cursor:default;opacity:.65}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#full,#history{border:1px solid #ffffff38;background:#080c14aa}
+#full:hover,#history:hover{background:#252632}
+main{flex:1;display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center;padding:10px 0 4svh;--unit:min(1svh,1.57vw)}
+h1{margin:0;transform:skew(-7deg);font:normal calc(10.8 * var(--unit))/1.13 Anton;color:var(--orange);letter-spacing:-.02em;background:linear-gradient(#ff7732,#ff4209);background-clip:text;-webkit-text-fill-color:transparent}
+.kicker,#label{font-weight:700;font-size:max(12px,calc(1.8 * var(--unit)));letter-spacing:.32em}
+.kicker{transform:skew(-7deg);margin-bottom:4px}
+#label{display:flex;gap:17px;align-items:center;font-size:max(11px,calc(1.56 * var(--unit)));letter-spacing:.22em;margin:5svh 0 2svh}
+#label:before,#label:after{content:'';width:50px;height:2px;background:var(--orange)}
+#digits{display:flex;gap:calc(1.4 * var(--unit));align-items:center}
+#digits:before,#digits:after{content:'';border:calc(1.05 * var(--unit)) solid transparent;border-left:calc(1.5 * var(--unit)) solid var(--orange)}
+#digits:after{transform:rotate(180deg)}
+b{display:grid;place-items:center;font:normal calc(19.4 * var(--unit))/1 Anton;width:calc(17 * var(--unit));height:calc(25 * var(--unit));background:linear-gradient(#242633,#11131c 49.7%,#090a10 50%,#191b26);border-radius:calc(2 * var(--unit));box-shadow:inset 0 1px #ffffff33,0 9px 25px #0007;border:1px solid #ffffff3b;text-shadow:0 5px 7px #0007}
+#digits.win b{border-color:#ff7732;box-shadow:0 0 30px #ff551c33}
+#result{display:grid;align-content:center;gap:4px;min-height:10svh;max-width:94vw;padding:6px;font-size:clamp(20px,3.6svh,42px);font-weight:bold;text-wrap:balance;overflow-wrap:anywhere}
+#city{font-size:clamp(15px,2.4svh,28px);color:#ff8954}
+#draw{background:linear-gradient(105deg,#ff681b,#ff410e);font:normal max(24px,3.6svh) Anton;letter-spacing:.055em;gap:17px;width:min(44svh,78vw);min-width:220px;padding:1.5svh;box-shadow:0 5px #a62804,0 10px 38px #f42a0038;border-radius:14px}
+#draw svg{width:1em;height:1em;stroke-width:2.4}
+#draw:enabled:hover{filter:brightness(1.13);transform:translateY(-2px)}
+#draw:enabled:active{transform:translateY(4px)}
+footer{background:#07090eed;border-top:1px solid #ffffff26;min-height:max(84px,11svh)}
+.stats,.tools{gap:2vw}.stat{gap:10px;color:#c6c7d1;font-size:15px}.stat strong{font-size:20px;color:white}.stat svg,h2 svg{color:#ff6528;width:23px;height:23px}
+.stat+.stat{border-left:1px solid #ffffff29;padding-left:2vw}
+#zero{color:#aaaeb9;font-weight:400;font-size:13px}#zero svg{width:16px}
+dialog{width:min(440px,92vw);background:#151721;color:white;border:1px solid #454853;border-radius:18px;padding:23px}
+dialog::backdrop{background:#03040ac9}h2{gap:10px;margin:0;font-size:21px}#close{margin-left:auto;font-size:24px;padding:5px 10px}
+p{color:#cccdda;line-height:1.5}#confirm{background:#c83c0b}#actions{display:flex;justify-content:end;gap:10px}
+li{padding:14px 0;border-top:1px solid #ffffff22;display:flex;align-items:center;gap:15px}
+li strong{color:#ff7733;font-size:21px}li small{display:block;margin-top:4px;color:#ccc}
+ol{padding:0;max-height:55svh;overflow:auto}
+#notice{background:#522508;text-align:center;padding:6px}
+@media(max-width:840px){footer{flex-direction:column;gap:12px;padding:15px 2vw}.stats,.tools{gap:4vw}.stat{flex-direction:column;font-size:12px;gap:2px;min-width:24vw}.stat+.stat{padding-left:4vw}.stat svg{display:none}.logo{font-size:19px}#full{font-size:0;gap:0}main{padding-bottom:3svh}#label{margin-top:4svh}#result{min-height:11svh}}
+#file{max-width:100%;font-size:15px}
+#file::file-selector-button{background:#ff571c;color:white;font-weight:bold;border:0;border-radius:8px;padding:13px;cursor:pointer;margin-right:10px}
+#error{color:#ff9977;margin-top:12px}
+</style>
+<div id="notice" hidden>Histórico disponível só nesta aba. Mantenha a página aberta.</div>
+<header><div class="logo">BOLA DE NEVE<small>CHURCH</small></div>
+<button id="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Tela cheia</span></button></header>
+<main>
+<div class="kicker">CULTO REGIONAL DO</div><h1>AVALANCHE</h1>
+<div id="label">NÚMERO DA SORTE</div>
+<div id="digits" aria-hidden="true"><b>0</b><b>0</b><b>0</b></div>
+<div id="result" aria-live="polite" aria-atomic="true"><div id="person"></div><div id="city"></div></div>
+<button id="draw"><svg viewBox="0 0 24 24"><path d="M3 5H6C11 5 13 19 18 19H22M19 16L22 19L19 22M3 19H6Q8 19 10 15M14 9Q16 5 18 5H22M19 2L22 5L19 8"/></svg><span>SORTEAR</span></button>
+</main>
+<footer><div class="stats">
+<div class="stat"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21V19Q2 15 9 15T16 19V21M16 4Q22 8 16 12M19 15Q23 16 22 21"/></svg><strong id="total"></strong>Inscritos</div>
+<div class="stat"><svg viewBox="0 0 24 24"><path d="M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10Z"/><circle cx="12" cy="10" r="3"/></svg><strong id="cities"></strong>Cidades</div>
+<div class="stat"><svg viewBox="0 0 24 24"><path d="M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q2 11 6 11M18 5H22Q22 11 18 11M12 15V21M7 21H17"/></svg><strong id="count">0</strong>Sorteados</div></div>
+<div class="tools"><button id="history"><svg viewBox="0 0 24 24"><path d="M3 4V10H9M3 10A9 9 0 1 1 4 17M12 7V12L16 14"/></svg>Histórico</button>
+<button id="zero"><svg viewBox="0 0 24 24"><path d="M3 4V10H9M3 10A9 9 0 1 1 4 17"/></svg>Zerar</button></div></footer>
+<dialog id="modal"><h2><span id="title"></span><button id="close" aria-label="Fechar">×</button></h2><div id="content"></div></dialog>
+<dialog id="setup">
+<h2>Carregar inscritos</h2>
+<p>Selecione o CSV com as colunas Nome e Cidade. A lista fica neste dispositivo. Para retomar o sorteio, escolha o mesmo arquivo.</p>
+<input type="file" id="file" accept=".csv,text/csv" aria-label="Selecionar CSV">
+<div role="alert" id="error"></div>
+</dialog>
+<script>
+let people=[],key;
+const $=id=>document.getElementById(id),modal=$('modal'),draw=$('draw');
+function parseCSV(text){
+ const separator=text.split(/[\r\n]/,1)[0].includes(';')?';':',';
+ const rows=[];
+ let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){
+   if(quoted&&text[i+1]==='"'){field+='"';i++}
+   else quoted=!quoted;
+  }else if(!quoted&&c===separator){row.push(field.trim());field=''}
+  else if(!quoted&&(c==='\n'||c==='\r')){
+   row.push(field.trim());field='';
+   if(row.some(Boolean))rows.push(row);
+   row=[];
+  }else field+=c;
+ }
+ if(quoted)throw Error('Confira as aspas do arquivo CSV.');
+ row.push(field.trim());
+ if(row.some(Boolean))rows.push(row);
+ const header=(rows.shift()||[]).map(s=>s.toLowerCase());
+ const name=header.indexOf('nome'),city=header.indexOf('cidade');
+ if(name<0||city<0)throw Error('O CSV precisa das colunas Nome e Cidade.');
+ if(!rows.length||rows.length>999)throw Error('Selecione uma lista com 1 a 999 inscritos.');
+ const cities=new Map();
+ return rows.map((r,i)=>{
+  if(!r[name]||!r[city])throw Error('Confira o nome e a cidade da inscrição '+(i+1)+'.');
+  const place=r[city].replace(/\s+/g,' ').normalize();
+  const id=place.toLowerCase();
+  if(!cities.has(id))cities.set(id,place);
+  return [r[name].replace(/\s+/g,' '),cities.get(id)]
+ });
+}
+async function loadCSV(file){
+ const data=parseCSV(await file.text());
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(data)));
+ key='avalanche:'+Array.from(new Uint8Array(digest)).join('-');
+ people=data;
+ $('total').textContent=people.length;
+ $('cities').textContent=pools().length;
+ read();save();render();
+ $('setup').close()
+}
+let wins=[],busy=false;
+function read(){
+ try{wins=JSON.parse(localStorage.getItem(key)||'[]')}catch{$('notice').hidden=false}
+}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(wins))}catch{$('notice').hidden=false}
+}
+function randomIndex(n){
+ const buf=new Uint32Array(1), limit=2**32-(2**32%n);
+ do{crypto.getRandomValues(buf)}while(buf[0]>=limit);
+ return buf[0]%n
+}
+function pick(list){return list[randomIndex(list.length)]}
+function pools(){
+ const used=new Set(wins),groups=new Map();
+ people.forEach(([,city],i)=>{
+ if(used.has(i))return;
+ if(!groups.has(city))groups.set(city,[]);
+ groups.get(city).push(i)
+ });
+ return [...groups.values()]
+}
+const number=i=>String(i+1).padStart(3,'0');
+function show(i){document.querySelectorAll('b').forEach((el,j)=>el.textContent=number(i)[j])}
+function render(){
+ const i=wins.at(-1),done=wins.length===people.length;
+ show(i??-1);
+ $('digits').classList.toggle('win',i!=null);
+ $('label').textContent=i==null?'NÚMERO DA SORTE':'NÚMERO SORTEADO';
+ $('person').textContent=i==null?'':people[i][0];
+ $('city').textContent=i==null?'':people[i][1];
+ $('result').setAttribute('aria-label',i==null?'':number(i)+' '+people[i].join(' '));
+ $('count').textContent=wins.length;
+ draw.disabled=done;
+ draw.querySelector('span').textContent=done?'ENCERRADO':'SORTEAR';
+ $('zero').disabled=!wins.length;
+ $('history').disabled=false
+}
+draw.disabled=true;
+$('setup').oncancel=e=>e.preventDefault();
+$('setup').showModal();
+$('file').onchange=async e=>{
+ const input=e.target;
+ if(!input.files.length)return;
+ input.disabled=true;
+ try{await loadCSV(input.files[0])}
+ catch(err){$('error').textContent=err.message}
+ finally{input.disabled=false;input.value=''}
+};
+draw.onclick=()=>{
+ if(busy)return;
+ read();
+ const groups=pools();
+ if(!groups.length)return render();
+ busy=draw.disabled=$('zero').disabled=$('history').disabled=true;
+ $('label').textContent='SORTEANDO…';
+ $('digits').classList.remove('win');
+ $('person').textContent=$('city').textContent='';
+ draw.querySelector('span').textContent='SORTEANDO…';
+ const start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?250:3100;
+ function spin(){
+ const progress=(performance.now()-start)/duration;
+ if(progress<1){
+ show(pick(pick(groups)));
+ setTimeout(spin,39+180*progress**7);
+ return
+ }
+ read();
+ const active=pools();
+ if(active.length){wins.push(pick(pick(active)));save()}
+ busy=false;render();
+ if(duration>250)$('digits').animate([{transform:'scale(.96)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],360)
+ }
+ spin()
+};
+$('close').onclick=()=>modal.close();
+$('history').onclick=()=>{
+ $('title').textContent='Histórico de sorteios';
+ $('content').innerHTML=wins.length?'<ol></ol>':'<p>Ninguém foi sorteado ainda.</p>';
+ wins.slice().reverse().forEach(i=>{
+ const li=document.createElement('li');
+ li.innerHTML='<strong></strong><div><span></span><small></small></div>';
+ li.querySelector('strong').textContent=number(i);
+ li.querySelector('span').textContent=people[i][0];
+ li.querySelector('small').textContent=people[i][1];
+ modal.querySelector('ol').append(li)
+ });
+ modal.showModal()
+};
+$('zero').onclick=()=>{
+ $('title').textContent='Zerar sorteios?';
+ $('content').innerHTML='<p>O histórico será apagado e todos os inscritos voltarão a participar.</p><div id="actions"><button id="cancel">Cancelar</button><button id="confirm">Zerar sorteios</button></div>';
+ $('cancel').onclick=()=>modal.close();
+ $('confirm').onclick=()=>{wins=[];save();render();modal.close()};
+ modal.showModal()
+};
+window.addEventListener('storage',e=>{if(!busy&&e.key===key){modal.close();read();render()}});
+if(!document.fullscreenEnabled)$('full').style.display='none';
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.onfullscreenchange=()=>$('full').querySelector('span').textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia';
+</script></html>
